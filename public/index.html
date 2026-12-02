@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verity — Fake News Detector</title>
+  <meta name="description" content="Check an English news headline or article with Verity’s machine-learning classifier. See the model’s verdict, confidence, and the language signals behind it.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Verity">
+  <meta property="og:title" content="Verity — Fake News Detector">
+  <meta property="og:description" content="Check a headline or article for patterns associated with real and fake news, then explore the signals behind the result.">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M3 12h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2Zm7 0v6h5M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-headline" viewBox="0 0 24 24"><path d="M4 6h16M12 6v13m-3 0h6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2 2.5 3 5.5 3 9s-1 6.5-3 9c-2-2.5-3-5.5-3-9s1-6.5 3-9Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5.1 7.5A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-3.5L14 10V3M7.5 14h9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 5v15h16M9 15v-3m5 3V8m5 7V5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></symbol>
+  </svg>
+  <a class="skip-link" href="#analyze">Skip to analyzer</a>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="Verity home"><img src="/assets/mark.svg" alt="" width="34" height="34"><span>Verity<span class="brand-period">.</span></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-analyze" href="#analyze">Analyzer</a>
+        <a href="#method">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+      <span class="tech-badge"><span></span> NLP CLASSIFIER</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="diamond"></span> THE NEWS VERIFICATION LAB</p>
+          <h1 id="hero-title">Read between<br><em>the headlines.</em></h1>
+          <p class="hero-description">Does a story read like credible reporting or misinformation? Check the language of any English headline or article.</p>
+          <a class="hero-link" href="#analyze">Start analyzing <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+        <figure class="hero-figure">
+          <img src="/assets/verification-lens.svg" width="500" height="350" alt="" fetchpriority="high">
+          <figcaption><span>FIG. 01</span><span class="figure-rule"></span> THE VERIFICATION LENS</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell analyzer" id="analyze" aria-labelledby="analyze-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow section-kicker">01 <span></span> THE ANALYZER</p>
+          <h2 id="analyze-title">Check a story.</h2>
+          <p>Paste a headline or article to see what the model detects.</p>
+        </div>
+        <span class="language-tag"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> English language</span>
+      </div>
+
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></span>
+            <div><h3 id="input-title">News input</h3><p>Choose a format and add your text.</p></div>
+          </div>
+          <form id="analysis-form" novalidate>
+            <fieldset class="format-switch">
+              <legend class="sr-only">Text format</legend>
+              <label><input type="radio" name="mode" value="headline" checked><span><svg class="icon" aria-hidden="true"><use href="#i-headline"/></svg> Headline</span></label>
+              <label><input type="radio" name="mode" value="article"><span><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> Full article</span></label>
+            </fieldset>
+            <div class="field-header">
+              <label for="news-text" id="text-label">Headline text</label>
+              <details class="examples" id="examples">
+                <summary><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg> Try an example <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <div class="example-menu">
+                  <button type="button" data-example="reporting"><strong>Reporting style</strong><span>A fictional city council story</span></button>
+                  <button type="button" data-example="sensational"><strong>Sensational style</strong><span>A fictional “miracle” claim</span></button>
+                </div>
+              </details>
+            </div>
+            <div class="text-box">
+              <textarea name="text" id="news-text" maxlength="500" required placeholder="e.g. City council approves funding for three new bus routes" aria-describedby="field-hint"></textarea>
+              <div class="text-tools"><button type="button" class="clear-button" id="clear" hidden>Clear text</button><span id="counter">0 / 500</span></div>
+            </div>
+            <p class="field-hint" id="field-hint">Use at least 3 English words.</p>
+            <p class="field-error" id="field-error" role="alert" hidden></p>
+            <button class="submit-button" id="analyze-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>Analyze text</span><svg class="icon submit-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <noscript><p class="field-error">Enable JavaScript to run the analyzer.</p></noscript>
+          </form>
+        </section>
+
+        <section class="panel output-panel" aria-labelledby="output-title">
+          <div class="panel-heading">
+            <span class="panel-icon output-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <div><h3 id="output-title">Analysis result</h3><p>Verdict and model confidence.</p></div>
+          </div>
+          <div class="result-stage" id="result-stage" data-state="empty" role="region" aria-label="Classification result" tabindex="-1">
+            <div class="empty-state" id="empty-state">
+              <div class="scan-art" aria-hidden="true">
+                <span class="scan-ring outer"></span><span class="scan-ring inner"></span>
+                <svg viewBox="0 0 112 112" fill="none"><path d="M21 33v-9a3 3 0 0 1 3-3h9m46 0h9a3 3 0 0 1 3 3v9m0 46v9a3 3 0 0 1-3 3h-9m-46 0h-9a3 3 0 0 1-3-3v-9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M45 39h13l9 9v23a2 2 0 0 1-2 2H45a2 2 0 0 1-2-2V41a2 2 0 0 1 2-2Z" fill="#f9eee5" stroke="currentColor" stroke-width="1.5"/><path d="M58 39v9h9M49 55h12m-12 6h12m-12 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M16 55.5h80" stroke="#bd5a49" stroke-width="1.3" stroke-dasharray="3 4" opacity=".6"/></svg>
+              </div>
+              <h4>Ready when you are</h4>
+              <p>Run an analysis to see whether the text matches patterns of real or fake news.</p>
+            </div>
+            <div class="loading-state" id="loading-state" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="verdict-state" id="verdict-state" hidden>
+              <div class="verdict-header"><span class="verdict-icon"><svg class="icon" aria-hidden="true"><use id="verdict-symbol" href="#i-check"/></svg></span><div><p class="eyebrow">MODEL VERDICT</p><h4 id="verdict-label"></h4></div></div>
+              <p class="verdict-description" id="verdict-description"></p>
+              <div class="confidence-line"><label for="confidence-meter">Model confidence</label><strong id="confidence-value"></strong></div>
+              <meter id="confidence-meter" min="0" max="100" value="0"></meter>
+              <p class="coverage-note" id="coverage-note" hidden>Limited vocabulary match. Treat this result with extra caution.</p>
+              <div class="signals" id="signals" hidden><h5>Language signals</h5><p>Terms that most supported this prediction.</p><ul id="signal-list"></ul></div>
+            </div>
+          </div>
+          <p id="announcement" class="sr-only" role="status"></p>
+          <p class="panel-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> A model prediction, not a verified fact-check.</p>
+        </section>
+      </div>
+      <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Your text isn’t saved. It’s only used to run this analysis.</p>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="shell method-inner">
+        <div class="method-intro"><p class="eyebrow section-kicker">02 <span></span> THE METHODOLOGY</p><h2 id="method-title">Behind the verdict.</h2><p>Verity learns language patterns from labeled examples. Here’s what happens when you submit a story.</p></div>
+        <ol class="method-steps">
+          <li><span>01</span><div><h3>Break down the text</h3><p>After removing URLs and common newswire markers, the model looks at individual words and pairs of words.</p></div></li>
+          <li><span>02</span><div><h3>Weight the language</h3><p>TF-IDF gives more weight to terms that stand out from the training corpus. A logistic regression model uses those weights to make a prediction.</p></div></li>
+          <li><span>03</span><div><h3>Show what drove the prediction</h3><p>The result includes a label, model confidence, and the terms that contributed most strongly to that label.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell about" id="about" aria-labelledby="about-title">
+      <div class="about-copy"><p class="eyebrow section-kicker">03 <span></span> ABOUT VERITY</p><h2 id="about-title">A starting point,<br><em>not the last word.</em></h2><p>Verity checks language patterns, not whether the events described actually happened. Satire, emerging stories, and unfamiliar topics can be misclassified. Check the original source and compare independent reporting before sharing.</p></div>
+      <div class="model-card">
+        <span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+        <h3>Model evaluation</h3>
+        <p>Held-out accuracy on WELFake. These scores reflect this dataset, not performance on today’s news.</p>
+        <dl class="metrics" id="metrics" hidden><div><dt>Headline</dt><dd id="headline-accuracy"></dd><dd class="metric-count" id="headline-count"></dd></div><div><dt>Full article</dt><dd id="article-accuracy"></dd><dd class="metric-count" id="article-count"></dd></div></dl>
+        <a href="/assets/model-report.json">Read the evaluation data <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#top" aria-label="Verity home"><img src="/assets/mark.svg" alt="" width="29" height="29"><span>Verity<span class="brand-period">.</span></span></a><p>A machine-learning tool for examining news text.</p><a class="back-top" href="/student-performance/">Student Performance Predictor</a><a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div></footer>
+</body>
+</html>

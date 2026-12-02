@@ -1,0 +1,27 @@
+{
+  "dataset": "WELFake",
+  "doi": "10.5281/zenodo.4561253",
+  "model": "TF-IDF + logistic regression",
+  "evaluation": {
+    "headline": {
+      "trainingRows": 49053,
+      "calibrationRows": 6143,
+      "testRows": 6129,
+      "scoredRows": 6128,
+      "accuracy": 0.9057,
+      "balancedAccuracy": 0.9039,
+      "macroF1": 0.9043,
+      "features": 18000
+    },
+    "article": {
+      "trainingRows": 48484,
+      "calibrationRows": 6079,
+      "testRows": 6076,
+      "scoredRows": 6076,
+      "accuracy": 0.9638,
+      "balancedAccuracy": 0.9635,
+      "macroF1": 0.9632,
+      "features": 26000
+    }
+  }
+}

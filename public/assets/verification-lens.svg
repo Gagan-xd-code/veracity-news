@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350" fill="none">
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#ad7765" opacity=".34"/></pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0v4" stroke="#a15443" opacity=".35"/></pattern>
+    <clipPath id="lens"><circle cx="335" cy="167" r="65"/></clipPath>
+    <clipPath id="plate"><rect x="103" y="143" width="104" height="68" rx="1"/></clipPath>
+  </defs>
+  <path d="M71 33h337v271H71z" fill="url(#dots)" opacity=".76"/>
+  <circle cx="244" cy="166" r="134" fill="#e8c1ae" opacity=".19"/>
+  <circle cx="244" cy="166" r="146" stroke="#b97a65" stroke-width=".7" stroke-dasharray="2 6" opacity=".42"/>
+  <path d="M71 65v-9m-4.5 4.5h9m333 220v-9m-4.5 4.5h9M74 260v-13m-6.5 6.5h13m365-177v-12m-6 6h12" stroke="#a15d4d" opacity=".64" stroke-linecap="round"/>
+  <path d="M447 73h24m-12-12v24M49 212h16m-8-8v16" stroke="#b67965" stroke-width=".7" opacity=".48"/>
+  <g transform="rotate(10 295 166)">
+    <rect x="182" y="36" width="206" height="255" rx="2" fill="#a85845" opacity=".16" transform="translate(6 7)"/>
+    <rect x="182" y="36" width="206" height="255" rx="2" fill="#f1dbce" stroke="#ba8c78"/>
+    <path d="M197 56h177m-177 7h177m-177 187h177m-177 19h177" stroke="#c49b8b"/>
+    <path d="M290 76h84m-84 6h66m-66 6h83m-83 6h54m13 26h16m-15 6h15m-17 6h17" stroke="#c49b8b"/>
+  </g>
+  <g transform="rotate(-9 204 168)">
+    <rect x="91" y="33" width="226" height="269" rx="2" fill="#8b4f3d" opacity=".12" transform="translate(5 6)"/>
+    <rect x="90" y="31" width="226" height="268" rx="2" fill="#fff7e9" stroke="#ba8c78" stroke-width="1.1"/>
+    <path d="M103 49h200m-200 3h200m-200 57h200m-200 3h200" stroke="#a17362" stroke-width=".7"/>
+    <text x="204" y="91" text-anchor="middle" fill="#412c27" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="-.9">THE DAILY</text>
+    <text x="204" y="102" text-anchor="middle" fill="#8b685a" font-family="monospace" font-size="5.8" letter-spacing="1.1">INDEPENDENT PRESS  /  EDITION NO. 01</text>
+    <path d="M104 126h144m-144 6h123" stroke="#67473b" stroke-width="2.4"/>
+    <rect x="103" y="143" width="104" height="68" rx="1" fill="#ecd0bd" stroke="#b77762" stroke-width=".8"/>
+    <g clip-path="url(#plate)">
+      <circle cx="174" cy="164" r="10" fill="#be7962" opacity=".55"/>
+      <path d="m96 212 39-41 15 17 13-12 48 36H96Z" fill="#c49076"/>
+      <path d="m118 214 36-25 11 11 20-18 29 30-96 2Z" fill="#a96e57" opacity=".77"/>
+      <path d="M100 141h111v72H100z" fill="url(#hatch)"/>
+    </g>
+    <path d="M216 145h85m-85 5.8h80m-80 5.8h85m-85 5.8h74m-74 5.8h83m-83 5.8h61m-61 9h83m-83 5.8h85m-85 5.8h78m-78 5.8h85m-85 5.8h52M104 220h199m-199 7h60m-60 6h63m-63 6h59m-59 6h63m-63 6h62m-62 6h56m-56 6h63m-63 6h50m-50 6h63m-63 6h55m14-54h55m-55 6h57m-57 6h49m-49 6h57m-57 6h54m-54 6h57m-57 6h51m-51 6h57m-57 6h51m-51 6h57m10-54h63m-63 6h63m-63 6h56m-56 6h63m-63 6h60m-60 6h63m-63 6h59m-59 6h63m-63 6h52m-52 6h62" stroke="#967063" stroke-width=".95" opacity=".76"/>
+  </g>
+  <path d="m383 218 24 23" stroke="#5d382f" stroke-width="18" stroke-linecap="round"/>
+  <path d="m403 237 48 44" stroke="#633a30" stroke-width="25" stroke-linecap="round" opacity=".15" transform="translate(3 4)"/>
+  <path d="m403 237 48 44" stroke="#392825" stroke-width="25" stroke-linecap="round"/>
+  <path d="m403 237 48 44" stroke="#a94b3a" stroke-width="20" stroke-linecap="round"/>
+  <path d="m404 232 50 46" stroke="#e6a28d" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  <circle cx="339" cy="173" r="75" fill="#693b2f" opacity=".15"/>
+  <circle cx="335" cy="167" r="75" fill="#46302b"/>
+  <circle cx="335" cy="167" r="70" fill="#c07560" stroke="#e69e87" stroke-width=".7"/>
+  <circle cx="335" cy="167" r="65" fill="#fdf1e1"/>
+  <g clip-path="url(#lens)">
+    <path d="M267 103h118v132H267z" fill="#fff5e4" transform="rotate(-9 326 169)"/>
+    <path d="M257 119h117m-117 8h99m-99 13h117m-117 8h111m-111 8h101m-101 8h115m-115 8h83m-83 8h110m-110 8h117m-117 8h99m-99 8h111m-111 8h114m-114 8h87" stroke="#a16f58" stroke-width="1.4" opacity=".59" transform="rotate(-9 326 169)"/>
+    <path d="M350 92c30 13 51 43 51 76 0 37-32 65-70 65-13 0-26-4-37-10 45 8 96-41 89-82-4-21-16-36-33-49Z" fill="#fffaf0" opacity=".59"/>
+    <path d="M274 145c9-20 25-34 43-40" stroke="#fffdf4" stroke-width="4.5" opacity=".91" stroke-linecap="round"/>
+    <circle cx="335" cy="167" r="28" fill="#fce9dc" stroke="#b6624f" stroke-width="1.3"/>
+    <path d="m323 167 8 8 16-18" stroke="#ac4c3b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="335" cy="167" r="65" stroke="#48312c" stroke-width="1.1"/>
+  <path d="M46 304h55m-55 0 4-4m-4 4 4 4m357-271h38m0 0-4-4m4 4-4 4" stroke="#ad6d58" stroke-width=".8" opacity=".67" stroke-linecap="round"/>
+  <circle cx="70" cy="145" r="2.5" fill="#b36754" opacity=".56"/>
+  <circle cx="424" cy="115" r="2.5" fill="#b36754" opacity=".56"/>
+</svg>

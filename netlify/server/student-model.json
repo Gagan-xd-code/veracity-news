@@ -1,0 +1,82 @@
+{
+  "dataKind": "synthetic",
+  "features": [
+    {
+      "key": "studyHours",
+      "label": "Weekly study hours",
+      "max": 40,
+      "transform": "log1p",
+      "reference": 2.1735109261769208,
+      "weight": 6.5715278304973594
+    },
+    {
+      "key": "attendance",
+      "label": "Attendance",
+      "max": 100,
+      "transform": "identity",
+      "reference": 78.73868055555562,
+      "weight": 0.28114323460454355
+    },
+    {
+      "key": "previousMarks",
+      "label": "Previous exam marks",
+      "max": 100,
+      "transform": "identity",
+      "reference": 69.7941666666667,
+      "weight": 0.308220549814536
+    },
+    {
+      "key": "assignmentScore",
+      "label": "Assignment average",
+      "max": 100,
+      "transform": "identity",
+      "reference": 74.91489583333336,
+      "weight": 0.1721569894885735
+    },
+    {
+      "key": "quizScore",
+      "label": "Quiz average",
+      "max": 100,
+      "transform": "identity",
+      "reference": 73.0491319444444,
+      "weight": 0.13826489745278436
+    },
+    {
+      "key": "practiceTests",
+      "label": "Weekly practice tests",
+      "max": 10,
+      "transform": "log1p",
+      "integer": true,
+      "reference": 0.9598353762623489,
+      "weight": 2.2096811113195383
+    }
+  ],
+  "referenceScore": 68.39,
+  "interval": {
+    "level": 0.9,
+    "radius": 8.990341934045588
+  },
+  "grades": [
+    [
+      90,
+      "A"
+    ],
+    [
+      80,
+      "B"
+    ],
+    [
+      70,
+      "C"
+    ],
+    [
+      60,
+      "D"
+    ],
+    [
+      0,
+      "F"
+    ]
+  ],
+  "version": "e12b73263b80"
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <meta name="description" content="Explore a final exam score estimate based on study time, attendance, marks, and practice in Gradepath’s student performance lab.">
+  <title>Gradepath — Student Performance Predictor</title>
+  <link rel="icon" href="/student-performance/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/student-performance/styles.css">
+  <script type="module" src="/student-performance/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-4 3 3 5-6m-4 0h4v4"/></symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3m-6 12h8"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#estimate">Skip to estimator</a>
+  <header class="topbar" id="top">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><img src="/student-performance/mark.svg" alt="" width="37" height="37"><span>gradepath<span>.</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#estimate">Estimator</a>
+        <a href="#model">Model notes</a>
+      </nav>
+      <span class="model-badge"><span></span><span id="model-badge-label">DEMO MODEL</span></span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="overline hero-overline"><span></span> THE STUDENT PERFORMANCE LAB</p>
+        <h1 id="page-title">Student Performance<br class="hero-break"> <em>Predictor.</em></h1>
+        <p>Estimate a final exam score from six academic inputs and see how each one shapes the model’s prediction.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 469 267" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="plot-grid" width="33" height="32" patternUnits="userSpaceOnUse" x="23" y="12"><path d="M33 0H0v32" fill="none" stroke="#d6d1f1"/></pattern>
+            <linearGradient id="plot-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c1b3f3" stop-opacity=".7"/><stop offset="1" stop-color="#ded6fa" stop-opacity=".14"/></linearGradient>
+            <clipPath id="plot-frame"><rect x="23" y="12" width="396" height="224" rx="12"/></clipPath>
+          </defs>
+          <g clip-path="url(#plot-frame)">
+            <rect x="23" y="12" width="396" height="224" fill="url(#plot-grid)"/>
+            <path d="M23 203C56 199 75 168 107 174S146 201 178 165 208 137 238 141 280 125 304 97 331 63 357 69 395 57 419 39V236H23Z" fill="url(#plot-fill)"/>
+            <path d="M307 12v224M23 95h396" fill="none" stroke="#a69ad4" stroke-dasharray="4 5"/>
+            <path d="M23 209C55 207 77 193 102 194S145 202 176 187 207 163 238 170 278 168 304 144 339 114 363 114 401 104 419 91" fill="none" stroke="#a69ad4" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <path d="M23 203C56 199 75 168 107 174S146 201 178 165 208 137 238 141 280 125 304 97 331 63 357 69 395 57 419 39" fill="none" stroke="#6243d0" stroke-width="3.5"/>
+          </g>
+          <rect x="23" y="12" width="396" height="224" rx="12" fill="none" stroke="#d6d1ed"/>
+          <circle cx="107" cy="174" r="4" fill="#f8f6ff" stroke="#6243d0" stroke-width="2"/>
+          <circle cx="238" cy="141" r="4" fill="#f8f6ff" stroke="#6243d0" stroke-width="2"/>
+          <circle cx="307" cy="94" r="15" fill="#c6b8f0" fill-opacity=".65"/>
+          <circle cx="307" cy="94" r="6" fill="#f8f6ff" stroke="#6243d0" stroke-width="3"/>
+          <g transform="translate(324 106)">
+            <rect width="121" height="33" rx="6" fill="#faf9ff" stroke="#d4c9f7"/>
+            <path d="m11 21 5-5 4 3 5-7m-4 0h4v4" stroke="#6243d0" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="33" y="20" fill="#4a358b" font-size="9.5" font-family="IBM Plex Mono, monospace" font-weight="600" letter-spacing=".3">PROJECTION</text>
+          </g>
+          <g fill="#695b93" font-size="9" font-family="IBM Plex Mono, monospace" letter-spacing="1">
+            <text x="24" y="257">FIG. 01</text><text x="419" y="257" text-anchor="end">ILLUSTRATIVE TREND</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="workspace" id="estimate" aria-labelledby="workspace-title">
+      <div class="section-label">
+        <h2 class="overline" id="workspace-title"><span>01</span> SCENARIO WORKSPACE</h2>
+        <span class="section-line"></span>
+        <span class="overline section-caption">WHAT-IF ESTIMATOR</span>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="card input-card" aria-labelledby="input-title">
+          <div class="card-heading input-heading">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></span>
+            <div><h3 id="input-title">Academic inputs</h3><p>Enter the values available before the final exam.</p></div>
+          </div>
+          <form id="prediction-form" autocomplete="off">
+            <div class="form-toolbar">
+              <p id="scenario-label">Example scenario</p>
+              <button class="example-button" id="load-example" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg> Load example</button>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="studyHours">Weekly study hours</label>
+                <div class="input-wrap"><input type="number" id="studyHours" name="studyHours" min="0" max="40" step="any" inputmode="decimal" value="12" required aria-describedby="study-hours-hint"><span aria-hidden="true">hrs</span></div>
+                <small id="study-hours-hint">0–40 hours per week</small>
+              </div>
+              <div class="field">
+                <label for="attendance">Attendance</label>
+                <div class="input-wrap"><input type="number" id="attendance" name="attendance" min="0" max="100" step="any" inputmode="decimal" value="92" required aria-describedby="attendance-hint"><span aria-hidden="true">%</span></div>
+                <small id="attendance-hint">Classes attended, 0–100%</small>
+              </div>
+              <div class="field">
+                <label for="previousMarks">Previous exam marks</label>
+                <div class="input-wrap"><input type="number" id="previousMarks" name="previousMarks" min="0" max="100" step="any" inputmode="decimal" value="78" required aria-describedby="previous-marks-hint"><span aria-hidden="true">/ 100</span></div>
+                <small id="previous-marks-hint">Most recent comparable exam, out of 100</small>
+              </div>
+              <div class="field">
+                <label for="assignmentScore">Assignment average</label>
+                <div class="input-wrap"><input type="number" id="assignmentScore" name="assignmentScore" min="0" max="100" step="any" inputmode="decimal" value="86" required aria-describedby="assignment-hint"><span aria-hidden="true">/ 100</span></div>
+                <small id="assignment-hint">Coursework score, out of 100</small>
+              </div>
+              <div class="field">
+                <label for="quizScore">Quiz average</label>
+                <div class="input-wrap"><input type="number" id="quizScore" name="quizScore" min="0" max="100" step="any" inputmode="decimal" value="81" required aria-describedby="quiz-hint"><span aria-hidden="true">/ 100</span></div>
+                <small id="quiz-hint">Quiz score, out of 100</small>
+              </div>
+              <div class="field">
+                <label for="practiceTests">Weekly practice tests</label>
+                <div class="input-wrap"><input type="number" id="practiceTests" name="practiceTests" min="0" max="10" step="1" inputmode="numeric" value="3" required aria-describedby="practice-hint"><span aria-hidden="true">tests</span></div>
+                <small id="practice-hint">0–10 tests per week, whole numbers</small>
+              </div>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="primary-button" id="predict-button" type="submit">Predict score <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+              <button class="reset-button" id="clear-button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg> Clear</button>
+            </div>
+          </form>
+          <noscript><p class="form-error">Enable JavaScript to use the estimator.</p></noscript>
+        </section>
+
+        <section class="card result-card" id="prediction" aria-labelledby="result-title">
+          <div class="card-heading result-heading">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg></span>
+            <div><h3 id="result-title" tabindex="-1">Performance outlook</h3><p>Your estimated final exam result.</p></div>
+          </div>
+          <p class="sr-only" id="announcement" role="status"></p>
+          <div class="result-placeholder" id="empty-result">
+            <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg></span>
+            <p id="empty-title">Your estimate goes here</p>
+            <small id="empty-description">Fill in the academic inputs or load the example to get started.</small>
+          </div>
+          <div class="result-loading" id="loading-result" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+          <div id="result-content" hidden>
+            <div class="score-panel">
+              <div class="score-copy">
+                <p class="overline">PREDICTED SCORE</p>
+                <p class="score-value"><strong id="score-value"></strong><span>/ 100</span></p>
+                <p class="grade-tag">Illustrative grade <strong id="grade-value"></strong></p>
+              </div>
+              <div class="score-dial" aria-hidden="true">
+                <svg viewBox="0 0 130 94" fill="none"><path d="M12 77a53 53 0 1 1 106 0" stroke="#d9d0f5" stroke-width="9" stroke-linecap="round"/><path id="dial-progress" d="M12 77a53 53 0 1 1 106 0" pathLength="100" stroke="#6545d1" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 100"/><path d="M65 49v16m-8-8h16" stroke="#8874ce" stroke-linecap="round" stroke-width="1.5"/><path d="M12 90h106" stroke="#d5c9f5" stroke-dasharray="2 4"/></svg>
+              </div>
+            </div>
+            <div class="range-panel">
+              <div><p>Estimated score range</p><small id="range-caption"></small></div>
+              <strong id="range-value"></strong>
+            </div>
+            <div class="factors-panel">
+              <div class="factors-heading"><h4>Top model signals</h4><span>POINTS</span></div>
+              <p class="factor-caption">Compared with the training reference of <strong id="reference-value"></strong>.</p>
+              <ul class="factors" id="top-factors"></ul>
+              <details class="factor-details">
+                <summary>See all inputs</summary>
+                <ul class="factors" id="other-factors"></ul>
+                <p class="factor-caption">These are effects inside the model, not proof that changing an input will change a real exam result.</p>
+              </details>
+            </div>
+            <p class="result-note"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span id="result-note-text"></span></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><p><strong>Private by design.</strong> The app does not ask for names or save your inputs.</p><a href="#model">Read model notes <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></aside>
+    </section>
+
+    <section class="model-section" id="model" aria-labelledby="model-title">
+      <div class="section-label">
+        <p class="overline"><span>02</span> MODEL NOTES</p>
+        <span class="section-line"></span>
+      </div>
+      <div class="model-grid">
+        <div class="model-copy">
+          <h2 id="model-title">Behind the score.</h2>
+          <p id="model-source">Gradepath uses a ridge regression model trained in Python on fictional academic records. The scores, letter grades, and ranges are for exploring scenarios, not assessing real students.</p>
+          <p>Don’t use the estimate for grading, placement, or eligibility. Model signals describe how the estimate was calculated, not what caused a score.</p>
+        </div>
+        <div class="model-metrics card">
+          <h3>Held-out evaluation</h3>
+          <p id="metrics-caption">Loading model evaluation…</p>
+          <dl class="metric-values">
+            <div><dt>Mean absolute error</dt><dd id="metric-mae">—</dd></div>
+            <div><dt>Mean-score baseline MAE</dt><dd id="metric-baseline">—</dd></div>
+            <div><dt>Observed range coverage</dt><dd id="metric-coverage">—</dd></div>
+          </dl>
+          <p class="metric-footnote">The range is calibrated on a separate split. The demo grading scale is A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, and F &lt; 60.</p>
+          <a class="report-link" href="/student-performance/model-report.json">View evaluation report <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#top"><img src="/student-performance/mark.svg" alt="" width="30" height="30"><span>gradepath<span>.</span></span></a><p>An academic performance modeling demo.</p><a class="footer-link" href="/">Visit Verity <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div></footer>
+</body>
+</html>

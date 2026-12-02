@@ -1,0 +1,41 @@
+{
+  "modelVersion": "e12b73263b80",
+  "dataKind": "synthetic",
+  "algorithm": "Ridge regression",
+  "rows": 4800,
+  "split": {
+    "train": 2880,
+    "calibration": 960,
+    "test": 960
+  },
+  "targetCoverage": 0.9,
+  "grades": [
+    [
+      90,
+      "A"
+    ],
+    [
+      80,
+      "B"
+    ],
+    [
+      70,
+      "C"
+    ],
+    [
+      60,
+      "D"
+    ],
+    [
+      0,
+      "F"
+    ]
+  ],
+  "metrics": {
+    "mae": 4.3672,
+    "rmse": 5.4728,
+    "r2": 0.7527,
+    "coverage": 0.9094,
+    "baselineMae": 8.6964
+  }
+}
